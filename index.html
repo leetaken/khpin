@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thế Giới Khám Phá – Khám phá thông tin trên Internet | Tin học 6</title>
+<style>
+  :root {
+    --primary: #0EA5E9;
+    --primary-dark: #0284C7;
+    --primary-light: #38BDF8;
+    --secondary: #14B8A6;
+    --accent: #F59E0B;
+    --bg: #F0F9FF;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --border: #E0F2FE;
+    --glow: #22D3EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== SIMULATED ADDRESS BAR ===== */
+  .address-bar {
+    background: linear-gradient(180deg, #E2E8F0, #CBD5E1);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #94A3B8;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-size: 13px;
+  }
+  .address-bar .dots { display: flex; gap: 6px; }
+  .address-bar .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .address-bar .dot.r { background: #EF4444; }
+  .address-bar .dot.y { background: #F59E0B; }
+  .address-bar .dot.g { background: #22C55E; }
+  .address-url {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #94A3B8;
+    border-radius: 20px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    font-weight: 500;
+  }
+  .address-url .lock { color: #16A34A; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+    position: sticky;
+    top: 41px;
+    z-index: 999;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 14px 0;
+    letter-spacing: 0.5px;
+  }
+  .logo span { font-size: 1.6rem; }
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 4px;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+
+  /* ===== BANNER ===== */
+  .banner {
+    background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 50%, #14B8A6 100%);
+    padding: 50px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    top: -100px; right: -50px;
+    border-radius: 50%;
+  }
+  .banner-content { flex: 1; max-width: 560px; position: relative; z-index: 2; }
+  .banner h1 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: #fff;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .banner p {
+    color: rgba(255,255,255,0.92);
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .btn-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: #0284C7;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #BAE6FD, 0 10px 25px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-explore:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #BAE6FD, 0 14px 30px rgba(0,0,0,0.2);
+  }
+  .btn-explore:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #BAE6FD;
+  }
+  .banner-visual {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+  }
+  .earth-ball {
+    width: 160px; height: 160px;
+    background: linear-gradient(145deg, #38BDF8, #0284C7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25), inset -15px -15px 30px rgba(0,0,0,0.15);
+    animation: float 4s ease-in-out infinite;
+    border: 6px solid rgba(255,255,255,0.3);
+  }
+  .robot-face {
+    width: 110px; height: 110px;
+    background: linear-gradient(145deg, #A5F3FC, #22D3EE);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: float 4s ease-in-out infinite 0.5s;
+    border: 4px solid rgba(255,255,255,0.5);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ===== SEARCH ===== */
+  .search-section {
+    padding: 30px 40px 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 6px 6px 24px;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .search-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.25);
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1.05rem;
+    padding: 12px 10px;
+    font-family: inherit;
+    color: var(--text);
+    background: transparent;
+  }
+  .search-box input::placeholder { color: #94A3B8; }
+  .search-btn {
+    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .search-btn:hover { background: linear-gradient(135deg, #0284C7, #0369A1); }
+
+  /* ===== ARTICLES ===== */
+  .section-title {
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 40px 0 10px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+  }
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+    padding: 10px 40px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .article-card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(14, 165, 233, 0.1);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .article-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(14, 165, 233, 0.2);
+    border-color: var(--primary-light);
+  }
+  .card-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+  }
+  .card-img.c1 { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+  .card-img.c2 { background: linear-gradient(135deg, #DBEAFE, #93C5FD); }
+  .card-img.c3 { background: linear-gradient(135deg, #D1FAE5, #6EE7B7); }
+  .card-img.c4 { background: linear-gradient(135deg, #CFFAFE, #67E8F9); }
+  .card-img.c5 { background: linear-gradient(135deg, #E0E7FF, #A5B4FC); }
+  .card-img.c6 { background: linear-gradient(135deg, #FCE7F3, #F9A8D4); }
+  .card-body { padding: 20px 22px 24px; }
+  .card-body h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .card-body p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .btn-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-read:hover {
+    background: linear-gradient(135deg, #0284C7, #0369A1);
+    transform: scale(1.05);
+  }
+
+  /* ===== ARTICLE DETAIL MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s;
+    padding: 20px;
+  }
+  .modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .modal-overlay.show .modal {
+    transform: translateY(0) scale(1);
+  }
+  .modal-header {
+    padding: 24px 28px 16px;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .modal-close {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #F1F5F9;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: #E2E8F0; }
+  .modal-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+  }
+  .modal-body {
+    padding: 24px 28px 32px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #334155;
+  }
+  .modal-body p { margin-bottom: 14px; }
+  .modal-body h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 20px 0 10px;
+  }
+  /* Hyperlinks */
+  .hyperlink {
+    color: #0284C7;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  .hyperlink:hover {
+    color: #fff;
+    background: #0EA5E9;
+    text-decoration: none;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: linear-gradient(135deg, #0F172A, #1E293B);
+    color: #E2E8F0;
+    padding: 40px 40px 30px;
+    margin-top: 20px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #38BDF8;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .footer-links a {
+    color: #94A3B8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #38BDF8; }
+  .footer-copy {
+    width: 100%;
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    color: #64748B;
+    font-size: 0.9rem;
+  }
+
+  /* ===== TEACHER MODE BUTTON ===== */
+  .teacher-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: #fff;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #B45309, 0 10px 25px rgba(245, 158, 11, 0.4);
+    z-index: 1500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .teacher-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #B45309, 0 14px 30px rgba(245, 158, 11, 0.5);
+  }
+  .teacher-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #B45309;
+  }
+
+  /* ===== TEACHER GUIDE OVERLAY ===== */
+  .guide-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 3000;
+    display: none;
+    pointer-events: none;
+  }
+  .guide-overlay.active { display: block; }
+
+  .highlight-box {
+    position: absolute;
+    border: 3px solid var(--glow);
+    border-radius: 12px;
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.4), 0 0 30px rgba(34, 211, 238, 0.5);
+    pointer-events: none;
+    transition: all 0.4s ease;
+    z-index: 3001;
+  }
+
+  .guide-tooltip {
+    position: fixed;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    max-width: 360px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    z-index: 3002;
+    pointer-events: auto;
+    border: 3px solid var(--glow);
+  }
+  .guide-tooltip h4 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .guide-tooltip p {
+    font-size: 0.98rem;
+    color: #475569;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .guide-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .guide-nav span {
+    font-size: 0.85rem;
+    color: #94A3B8;
+    font-weight: 600;
+  }
+  .guide-btns { display: flex; gap: 8px; }
+  .guide-btns button {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-prev {
+    background: #F1F5F9;
+    color: #475569;
+  }
+  .btn-prev:hover { background: #E2E8F0; }
+  .btn-next {
+    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    color: #fff;
+  }
+  .btn-next:hover { background: linear-gradient(135deg, #0284C7, #0369A1); }
+  .btn-exit {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+  .btn-exit:hover { background: #FECACA; }
+
+  /* Search results message */
+  .search-msg {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    display: none;
+  }
+  .search-msg.show { display: block; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .banner { flex-direction: column; text-align: center; padding: 40px 24px; }
+    .banner-visual { justify-content: center; }
+    .nav-links { display: none; }
+    .articles { padding: 10px 20px 40px; grid-template-columns: 1fr; }
+    .search-section { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. THANH ĐỊA CHỈ (mô phỏng) -->
+<div class="address-bar" id="addressBar">
+  <div class="dots">
+    <div class="dot r"></div>
+    <div class="dot y"></div>
+    <div class="dot g"></div>
+  </div>
+  <div class="address-url">
+    <span class="lock">🔒</span>
+    <span id="urlText">https://www.thegioikhampha.edu.vn</span>
+  </div>
+</div>
+
+<!-- 2. THANH ĐIỀU HƯỚNG -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo" id="logo" onclick="goHome(); return false;">
+    <span>🌍</span> THẾ GIỚI KHÁM PHÁ
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" onclick="goHome(); return false;">Trang chủ</a></li>
+    <li><a href="#" onclick="filterCategory('khoa-hoc'); return false;">Khoa học</a></li>
+    <li><a href="#" onclick="filterCategory('thien-nhien'); return false;">Thiên nhiên</a></li>
+    <li><a href="#" onclick="filterCategory('cong-nghe'); return false;">Công nghệ</a></li>
+    <li><a href="#" onclick="filterCategory('vu-tru'); return false;">Khám phá vũ trụ</a></li>
+    <li><a href="#" onclick="openArticle(5); return false;">Góc học tập</a></li>
+  </ul>
+</nav>
+
+<!-- 3. BANNER -->
+<section class="banner" id="banner">
+  <div class="banner-content">
+    <h1>KHÁM PHÁ THẾ GIỚI QUA INTERNET</h1>
+    <p>Chào mừng các nhà thám hiểm nhí! Hãy cùng khám phá những kiến thức thú vị về thế giới xung quanh chúng ta qua những trang web đầy màu sắc.</p>
+    <a href="#articlesArea" class="btn-explore" id="btnExplore">🔎 KHÁM PHÁ NGAY</a>
+  </div>
+  <div class="banner-visual">
+    <div class="earth-ball">🌍</div>
+    <div class="robot-face">🤖</div>
+  </div>
+</section>
+
+<!-- 4. THANH TÌM KIẾM -->
+<section class="search-section" id="searchSection">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Bạn muốn khám phá điều gì? (Mặt Trời, Động vật, Đại dương, Robot, Vũ trụ...)" onkeydown="if(event.key==='Enter') doSearch()">
+    <button class="search-btn" onclick="doSearch()">🔍 Tìm</button>
+  </div>
+  <div class="search-msg" id="searchMsg"></div>
+</section>
+
+<!-- 5. KHU VỰC BÀI VIẾT -->
+<h2 class="section-title" id="sectionTitle">📚 Bài viết khám phá</h2>
+<p class="section-sub" id="sectionSub">Nhấp vào thẻ hoặc nút "Đọc thêm" để xem nội dung chi tiết</p>
+
+<div class="articles" id="articlesArea">
+  <!-- Cards will be rendered by JS -->
+</div>
+
+<!-- 6. CHÂN TRANG -->
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">🌍 THẾ GIỚI KHÁM PHÁ – CÙNG HỌC, CÙNG SÁNG TẠO!</div>
+    <ul class="footer-links">
+      <li><a href="#" onclick="alert('Website mẫu phục vụ dạy học Tin học 6 – Bài 6: Khám phá thông tin trên Internet.\nBộ sách Kết nối tri thức với cuộc sống.'); return false;">Giới thiệu</a></li>
+      <li><a href="#" onclick="alert('Đây là website minh họa.\nEmail: giaovien@thegioikhampha.edu.vn'); return false;">Liên hệ</a></li>
+      <li><a href="#" onclick="openArticle(5); return false;">Góc học tập</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">© 2026 Thế Giới Khám Phá – Dành cho học sinh lớp 6 | Tin học – Kết nối tri thức</div>
+</footer>
+
+<!-- ARTICLE DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle"></h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TEACHER MODE BUTTON -->
+<button class="teacher-btn" id="teacherBtn" onclick="startGuide()">
+  🔍 KHÁM PHÁ CẤU TRÚC WEBSITE
+</button>
+
+<!-- GUIDE OVERLAY -->
+<div class="guide-overlay" id="guideOverlay"></div>
+<div class="highlight-box" id="highlightBox" style="display:none;"></div>
+<div class="guide-tooltip" id="guideTooltip" style="display:none;">
+  <h4 id="guideTitle"></h4>
+  <p id="guideDesc"></p>
+  <div class="guide-nav">
+    <span id="guideStep"></span>
+    <div class="guide-btns">
+      <button class="btn-prev" id="btnPrev" onclick="prevStep()">← Quay lại</button>
+      <button class="btn-next" id="btnNext" onclick="nextStep()">Tiếp theo →</button>
+      <button class="btn-exit" onclick="endGuide()">Thoát</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const articles = [
+  {
+    id: 0,
+    title: "Khám phá hệ Mặt Trời",
+    desc: "Hành trình đến với 8 hành tinh và các thiên thể kỳ thú trong hệ Mặt Trời của chúng ta.",
+    icon: "☀️",
+    color: "c1",
+    cat: "vu-tru",
+    keywords: ["mặt trời", "hệ mặt trời", "hành tinh", "vũ trụ", "sao"],
+    content: `
+      <p>Hệ <span class="hyperlink" onclick="showSubContent('mat-troi')">Mặt Trời</span> là nơi chúng ta đang sống! Nó gồm 1 ngôi sao trung tâm là Mặt Trời và 8 hành tinh quay quanh.</p>
+      <h3>Các hành tinh chính</h3>
+      <p>Gần Mặt Trời nhất là Sao Thủy, sau đó là Sao Kim, <span class="hyperlink" onclick="showSubContent('trai-dat')">Trái Đất</span>, Sao Hỏa, Sao Mộc, Sao Thổ, Sao Thiên Vương và Sao Hải Vương.</p>
+      <p>Trái Đất có một vệ tinh tự nhiên rất đặc biệt – đó là <span class="hyperlink" onclick="showSubContent('mat-trang')">Mặt Trăng</span>. Mặt Trăng không phát sáng mà chỉ phản chiếu ánh sáng từ Mặt Trời.</p>
+      <h3>Bạn có biết?</h3>
+      <p>Ánh sáng từ Mặt Trời mất khoảng 8 phút 20 giây để đến Trái Đất. Vì vậy, khi bạn nhìn lên Mặt Trời, bạn đang nhìn thấy nó ở thời điểm 8 phút trước!</p>
+    `
+  },
+  {
+    id: 1,
+    title: "Vì sao bầu trời có màu xanh?",
+    desc: "Khám phá hiện tượng tán xạ ánh sáng – lý do bầu trời của chúng ta mang màu xanh dịu dàng.",
+    icon: "🌤️",
+    color: "c2",
+    cat: "khoa-hoc",
+    keywords: ["bầu trời", "màu xanh", "ánh sáng", "khoa học"],
+    content: `
+      <p>Ánh sáng mặt trời gồm nhiều màu: đỏ, cam, vàng, lục, lam, chàm, tím. Khi đi qua khí quyển, ánh sáng bị các phân tử không khí <strong>tán xạ</strong>.</p>
+      <p>Ánh sáng màu xanh bị tán xạ mạnh nhất nên chúng ta thấy bầu trời có màu xanh. Vào buổi chiều, ánh sáng phải đi qua nhiều không khí hơn nên ta thấy màu đỏ, cam của hoàng hôn.</p>
+      <h3>Thử nghiệm vui</h3>
+      <p>Bạn có thể quan sát hiện tượng này bằng cách nhìn qua một ly nước có pha sữa loãng dưới ánh đèn. Ánh sáng sẽ chuyển dần sang màu xanh hoặc đỏ tùy góc nhìn!</p>
+    `
+  },
+  {
+    id: 2,
+    title: "Những loài động vật kỳ thú",
+    desc: "Từ bạch tuộc thông minh đến chim cánh cụt đáng yêu – thế giới động vật luôn bất ngờ.",
+    icon: "🦁",
+    color: "c3",
+    cat: "thien-nhien",
+    keywords: ["động vật", "thú", "chim", "biển", "thiên nhiên"],
+    content: `
+      <p>Trên Trái Đất có hàng triệu loài động vật. Một số loài thật sự khiến chúng ta kinh ngạc!</p>
+      <h3>Bạch tuộc – siêu thông minh</h3>
+      <p>Bạch tuộc có 3 trái tim và máu màu xanh. Chúng có thể mở nắp hộp, nhận biết hình dạng và thậm chí "đi bộ" trên cạn trong thời gian ngắn.</p>
+      <h3>Chim cánh cụt Hoàng đế</h3>
+      <p>Chúng sống ở Nam Cực lạnh giá, bố mẹ luân phiên ấp trứng và chăm con trong nhiệt độ xuống tới −40°C.</p>
+      <p>Muốn tìm hiểu thêm về đại dương nơi nhiều loài sinh sống? Hãy đọc bài <span class="hyperlink" onclick="openArticle(3)">Khám phá đại dương</span>.</p>
+    `
+  },
+  {
+    id: 3,
+    title: "Khám phá đại dương",
+    desc: "Đại dương chiếm hơn 70% bề mặt Trái Đất và vẫn còn rất nhiều điều bí ẩn chờ khám phá.",
+    icon: "🌊",
+    color: "c4",
+    cat: "thien-nhien",
+    keywords: ["đại dương", "biển", "cá", "nước", "thiên nhiên"],
+    content: `
+      <p>Đại dương là ngôi nhà của hàng triệu loài sinh vật. Phần lớn đáy đại dương vẫn chưa được con người khám phá hết.</p>
+      <h3>Các tầng đại dương</h3>
+      <p>• <strong>Tầng ánh sáng</strong>: Nơi thực vật biển quang hợp.<br>
+      • <strong>Tầng Twilight</strong>: Ánh sáng yếu, có cá phát sáng.<br>
+      • <strong>Tầng vực thẳm</strong>: Hoàn toàn tối, áp suất cực lớn.</p>
+      <p>Rạn san hô là "rừng nhiệt đới" của biển, cung cấp nơi ở cho rất nhiều loài cá và động vật không xương sống.</p>
+    `
+  },
+  {
+    id: 4,
+    title: "Trí tuệ nhân tạo là gì?",
+    desc: "Robot và máy tính có thể học hỏi, nhận diện và hỗ trợ con người như thế nào?",
+    icon: "🤖",
+    color: "c5",
+    cat: "cong-nghe",
+    keywords: ["robot", "ai", "trí tuệ", "máy tính", "công nghệ"],
+    content: `
+      <p><strong>Trí tuệ nhân tạo (AI)</strong> là khả năng của máy tính và robot thực hiện những việc cần trí tuệ của con người: nhận diện hình ảnh, hiểu ngôn ngữ, chơi cờ, gợi ý nội dung…</p>
+      <h3>AI quanh ta</h3>
+      <p>• Trợ lý ảo trên điện thoại<br>
+      • Gợi ý video trên mạng<br>
+      • Xe tự lái (đang phát triển)<br>
+      • Dịch ngôn ngữ tự động</p>
+      <p>AI giúp chúng ta tìm kiếm thông tin trên Internet nhanh hơn rất nhiều. Khi bạn gõ từ khóa vào <span class="hyperlink" onclick="document.getElementById('searchInput').focus(); closeModal();">ô tìm kiếm</span>, các máy tìm kiếm dùng AI để đưa ra kết quả phù hợp nhất.</p>
+    `
+  },
+  {
+    id: 5,
+    title: "Những phát minh thay đổi thế giới",
+    desc: "Từ bánh xe đến Internet – các phát minh đã giúp cuộc sống con người thay đổi ra sao?",
+    icon: "💡",
+    color: "c6",
+    cat: "khoa-hoc",
+    keywords: ["phát minh", "internet", "máy tính", "công nghệ", "lịch sử"],
+    content: `
+      <p>Lịch sử loài người gắn liền với những phát minh vĩ đại.</p>
+      <h3>Một số phát minh quan trọng</h3>
+      <p>• <strong>Bánh xe</strong> (khoảng 3500 TCN) – nền tảng giao thông<br>
+      • <strong>In ấn</strong> – lan tỏa tri thức<br>
+      • <strong>Điện</strong> – thắp sáng thế giới<br>
+      • <strong>Máy tính & Internet</strong> – kết nối toàn cầu</p>
+      <p>Internet giúp chúng ta <span class="hyperlink" onclick="goHome(); closeModal();">khám phá thông tin</span> chỉ với vài cú nhấp chuột. Đây chính là lý do bài học hôm nay rất quan trọng!</p>
+      <h3>Góc học tập</h3>
+      <p>Khi học Tin học, em hãy luôn nhớ: thông tin trên Internet rất nhiều, cần biết cách chọn lọc và kiểm chứng nguồn đáng tin cậy.</p>
+    `
+  }
+];
+
+// Sub-contents for hyperlinks
+const subContents = {
+  'mat-troi': {
+    title: "Mặt Trời – Ngôi sao của chúng ta",
+    icon: "☀️",
+    color: "c1",
+    body: `<p>Mặt Trời là một ngôi sao ở trung tâm hệ Mặt Trời. Nhiệt độ bề mặt khoảng 5.500°C. Nó cung cấp ánh sáng và nhiệt cho sự sống trên Trái Đất.</p>
+    <p>Mặt Trời lớn hơn Trái Đất khoảng 109 lần về đường kính. Nếu Mặt Trời là một quả bóng đá thì Trái Đất chỉ như một hạt đậu!</p>
+    <p><span class="hyperlink" onclick="openArticle(0)">← Quay lại bài Khám phá hệ Mặt Trời</span></p>`
+  },
+  'trai-dat': {
+    title: "Trái Đất – Hành tinh xanh",
+    icon: "🌍",
+    color: "c2",
+    body: `<p>Trái Đất là hành tinh duy nhất được biết đến có sự sống. Khoảng 71% bề mặt là nước (đại dương), phần còn lại là đất liền.</p>
+    <p>Trái Đất có lớp khí quyển bảo vệ chúng ta khỏi tia cực tím và giữ nhiệt độ phù hợp. Một ngày trên Trái Đất dài 24 giờ, một năm khoảng 365 ngày.</p>
+    <p><span class="hyperlink" onclick="openArticle(0)">← Quay lại bài Khám phá hệ Mặt Trời</span></p>`
+  },
+  'mat-trang': {
+    title: "Mặt Trăng – Vệ tinh của Trái Đất",
+    icon: "🌙",
+    color: "c1",
+    body: `<p>Mặt Trăng là vệ tinh tự nhiên duy nhất của Trái Đất. Nó không tự phát sáng mà phản chiếu ánh sáng Mặt Trời.</p>
+    <p>Con người lần đầu đặt chân lên Mặt Trăng năm 1969 (Apollo 11). Khoảng cách trung bình từ Trái Đất đến Mặt Trăng khoảng 384.400 km.</p>
+    <p>Mặt Trăng gây ra hiện tượng thủy triều trên Trái Đất.</p>
+    <p><span class="hyperlink" onclick="openArticle(0)">← Quay lại bài Khám phá hệ Mặt Trời</span></p>`
+  }
+};
+
+// ==================== RENDER ARTICLES ====================
+function renderArticles(list) {
+  const area = document.getElementById('articlesArea');
+  if (list.length === 0) {
+    area.innerHTML = '';
+    document.getElementById('searchMsg').textContent = '😕 Không tìm thấy bài viết nào phù hợp. Hãy thử từ khóa khác nhé!';
+    document.getElementById('searchMsg').classList.add('show');
+    return;
+  }
+  document.getElementById('searchMsg').classList.remove('show');
+  area.innerHTML = list.map(a => `
+    <div class="article-card" data-id="${a.id}" onclick="openArticle(${a.id})">
+      <div class="card-img ${a.color}">${a.icon}</div>
+      <div class="card-body">
+        <h3>${a.title}</h3>
+        <p>${a.desc}</p>
+        <button class="btn-read" onclick="event.stopPropagation(); openArticle(${a.id})">📖 ĐỌC THÊM</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderArticles(articles);
+
+// ==================== NAVIGATION & SEARCH ====================
+function goHome() {
+  document.getElementById('searchInput').value = '';
+  renderArticles(articles);
+  document.getElementById('sectionTitle').textContent = '📚 Bài viết khám phá';
+  document.getElementById('sectionSub').textContent = 'Nhấp vào thẻ hoặc nút "Đọc thêm" để xem nội dung chi tiết';
+  document.getElementById('urlText').textContent = 'https://www.thegioikhampha.edu.vn';
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.querySelector('.nav-links a').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterCategory(cat) {
+  const filtered = articles.filter(a => a.cat === cat);
+  const names = {
+    'khoa-hoc': 'Khoa học',
+    'thien-nhien': 'Thiên nhiên',
+    'cong-nghe': 'Công nghệ',
+    'vu-tru': 'Khám phá vũ trụ'
+  };
+  document.getElementById('sectionTitle').textContent = '📂 ' + (names[cat] || 'Danh mục');
+  document.getElementById('sectionSub').textContent = `Có ${filtered.length} bài viết trong danh mục này`;
+  renderArticles(filtered);
+  document.getElementById('urlText').textContent = 'https://www.thegioikhampha.edu.vn/' + cat;
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('articlesArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) {
+    renderArticles(articles);
+    document.getElementById('searchMsg').classList.remove('show');
+    return;
+  }
+  const results = articles.filter(a =>
+    a.title.toLowerCase().includes(q) ||
+    a.desc.toLowerCase().includes(q) ||
+    a.keywords.some(k => k.includes(q) || q.includes(k))
+  );
+  document.getElementById('sectionTitle').textContent = '🔍 Kết quả tìm kiếm: "' + q + '"';
+  document.getElementById('sectionSub').textContent = `Tìm thấy ${results.length} bài viết`;
+  renderArticles(results);
+  document.getElementById('articlesArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ==================== MODAL ====================
+function openArticle(id) {
+  const a = articles[id];
+  if (!a) return;
+  document.getElementById('modalTitle').textContent = a.title;
+  document.getElementById('modalImg').className = 'modal-img ' + a.color;
+  document.getElementById('modalImg').textContent = a.icon;
+  document.getElementById('modalBody').innerHTML = a.content;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.getElementById('urlText').textContent = 'https://www.thegioikhampha.edu.vn/bai-viet/' + (id + 1);
+  document.body.style.overflow = 'hidden';
+}
+
+function showSubContent(key) {
+  const s = subContents[key];
+  if (!s) return;
+  document.getElementById('modalTitle').textContent = s.title;
+  document.getElementById('modalImg').className = 'modal-img ' + s.color;
+  document.getElementById('modalImg').textContent = s.icon;
+  document.getElementById('modalBody').innerHTML = s.body;
+  document.getElementById('urlText').textContent = 'https://www.thegioikhampha.edu.vn/' + key;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+  document.getElementById('urlText').textContent = 'https://www.thegioikhampha.edu.vn';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ==================== TEACHER GUIDE ====================
+const guideSteps = [
+  {
+    el: 'addressBar',
+    title: '1. Thanh địa chỉ trang web',
+    desc: 'Đây là nơi hiển thị địa chỉ (URL) của trang web. Địa chỉ bắt đầu bằng https:// giúp ta biết đang truy cập trang web an toàn. Học sinh có thể nhìn vào đây để nhận biết mình đang ở trang nào.'
+  },
+  {
+    el: 'logo',
+    title: '2. Logo website',
+    desc: 'Logo là biểu tượng đại diện cho website. Nhấp vào logo thường đưa người dùng về trang chủ. Logo giúp nhận diện thương hiệu của trang web.'
+  },
+  {
+    el: 'navbar',
+    title: '3. Thanh điều hướng (Menu)',
+    desc: 'Thanh điều hướng chứa các liên kết đến các phần chính của website: Trang chủ, Khoa học, Thiên nhiên… Giúp người dùng di chuyển nhanh đến nội dung cần xem.'
+  },
+  {
+    el: 'banner',
+    title: '4. Banner (Ảnh bìa / Phần giới thiệu)',
+    desc: 'Banner là phần nổi bật ở đầu trang, thường có tiêu đề lớn, hình ảnh đẹp và nút kêu gọi hành động. Mục đích thu hút sự chú ý và giới thiệu nội dung chính của website.'
+  },
+  {
+    el: 'searchSection',
+    title: '5. Thanh tìm kiếm',
+    desc: 'Ô tìm kiếm cho phép người dùng gõ từ khóa để tìm nội dung liên quan. Đây là công cụ rất hữu ích khi website có nhiều bài viết. Hãy thử gõ "Mặt Trời" hoặc "Robot"!'
+  },
+  {
+    el: 'articlesArea',
+    title: '6. Khu vực nội dung (Bài viết)',
+    desc: 'Đây là nơi hiển thị các bài viết, thông tin chính của website. Mỗi thẻ bài viết là một siêu liên kết – nhấp vào sẽ mở nội dung chi tiết. Thông tin được tổ chức dưới dạng siêu văn bản.'
+  },
+  {
+    el: 'articlesArea',
+    title: '7. Siêu liên kết (Hyperlink)',
+    desc: 'Siêu liên kết là những chữ hoặc hình ảnh có thể nhấp được (thường màu xanh và gạch chân). Khi nhấp, trình duyệt chuyển đến nội dung khác. Hãy mở một bài viết và thử nhấp vào các chữ màu xanh bên trong!',
+    special: 'hyperlink'
+  },
+  {
+    el: 'footer',
+    title: '8. Chân trang (Footer)',
+    desc: 'Chân trang nằm ở cuối website, thường chứa thông tin liên hệ, bản quyền và các liên kết phụ. Giúp hoàn thiện cấu trúc và cung cấp thêm thông tin hữu ích.'
+  }
+];
+
+let currentStep = 0;
+let guideActive = false;
+
+function startGuide() {
+  guideActive = true;
+  currentStep = 0;
+  document.getElementById('guideOverlay').classList.add('active');
+  document.getElementById('teacherBtn').style.display = 'none';
+  showStep(0);
+}
+
+function showStep(i) {
+  const step = guideSteps[i];
+  const el = document.getElementById(step.el);
+  if (!el) return;
+
+  // Scroll into view
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  setTimeout(() => {
+    const rect = el.getBoundingClientRect();
+    const box = document.getElementById('highlightBox');
+    box.style.display = 'block';
+    box.style.top = (rect.top - 6) + 'px';
+    box.style.left = (rect.left - 6) + 'px';
+    box.style.width = (rect.width + 12) + 'px';
+    box.style.height = (rect.height + 12) + 'px';
+
+    // Tooltip position
+    const tip = document.getElementById('guideTooltip');
+    tip.style.display = 'block';
+    document.getElementById('guideTitle').innerHTML = step.title;
+    document.getElementById('guideDesc').textContent = step.desc;
+    document.getElementById('guideStep').textContent = `Bước ${i + 1} / ${guideSteps.length}`;
+
+    // Position tooltip
+    let tipTop = rect.bottom + 16;
+    if (tipTop + 200 > window.innerHeight) {
+      tipTop = rect.top - 180;
+    }
+    tip.style.top = Math.max(10, tipTop) + 'px';
+    tip.style.left = Math.min(rect.left, window.innerWidth - 380) + 'px';
+
+    // Buttons state
+    document.getElementById('btnPrev').style.visibility = i === 0 ? 'hidden' : 'visible';
+    document.getElementById('btnNext').textContent = i === guideSteps.length - 1 ? 'Hoàn thành ✓' : 'Tiếp theo →';
+  }, 350);
+}
+
+function nextStep() {
+  if (currentStep >= guideSteps.length - 1) {
+    endGuide();
+    return;
+  }
+  currentStep++;
+  showStep(currentStep);
+}
+
+function prevStep() {
+  if (currentStep <= 0) return;
+  currentStep--;
+  showStep(currentStep);
+}
+
+function endGuide() {
+  guideActive = false;
+  document.getElementById('guideOverlay').classList.remove('active');
+  document.getElementById('highlightBox').style.display = 'none';
+  document.getElementById('guideTooltip').style.display = 'none';
+  document.getElementById('teacherBtn').style.display = 'flex';
+}
+
+// Reposition highlight on resize/scroll during guide
+window.addEventListener('resize', () => { if (guideActive) showStep(currentStep); });
+</script>
+</body>
+</html>
